@@ -29,7 +29,7 @@ export const COMPONENTS = [
   },
   {
     name: 'SMART Vocabulary',
-    href: '/vocab',
+    href: 'https://vocab.oimlsmart.org',
     desc: 'The governed terminology across publications',
     detail: 'The shared terminology. Every concept in a SMART Recommendation resolves to one governed term across publications.',
     logo: 'vocab',
