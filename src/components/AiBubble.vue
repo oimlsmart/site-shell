@@ -1198,7 +1198,7 @@ onBeforeUnmount(() => {
   --ai-bg-raised: var(--color-paper-raised, #f5ede0);
   --ai-ink: var(--color-ink, #0a1628);
   --ai-ink-soft: var(--color-ink-soft, #3a4a63);
-  --ai-ink-muted: var(--color-ink-muted, #6b7a92);
+  --ai-ink-muted: var(--color-ink-muted, #546077);
   --ai-rule: var(--color-rule, #ddd2bd);
   --ai-accent: var(--color-accent, #004996);
   --ai-accent-ink: var(--color-paper-soft, #ffffff);
