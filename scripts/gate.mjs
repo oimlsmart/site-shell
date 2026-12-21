@@ -90,6 +90,39 @@ check(showcaseHtml.includes('account-chip') && showcaseHtml.includes('account-av
   check(!/<h[1-6][\s>]/.test(footerHtml), 'the footer carries no heading elements (the column labels are styled paragraphs)')
 }
 
+// --- the muted-ink token clears WCAG AA 4.5:1 on every paper surface
+// --- in both schemes (the 2026-12-21 axe audit measured the old
+// --- #6b7a92 at 3.26:1 on bg-paper-deep).
+{
+  const tokens = readFileSync(join(ROOT, 'src/styles/tokens.css'), 'utf8')
+  const darkAt = tokens.indexOf('\n.dark {')
+  const scopes = { light: tokens.slice(0, darkAt), dark: tokens.slice(darkAt) }
+  const hex = (scopeText, name) => {
+    const m = scopeText.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`))
+    return m ? m[1] : null
+  }
+  const luminance = (hexColor) => {
+    const channels = [1, 3, 5]
+      .map((i) => parseInt(hexColor.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+  }
+  const contrast = (a, b) => {
+    const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+    return (high + 0.05) / (low + 0.05)
+  }
+  for (const [scheme, scopeText] of Object.entries(scopes)) {
+    const fg = hex(scopeText, '--color-ink-muted')
+    check(!!fg, `ink-muted is defined in the ${scheme} scheme`)
+    for (const surface of ['--color-paper', '--color-paper-soft', '--color-paper-raised', '--color-paper-deep']) {
+      const bg = hex(scopeText, surface)
+      if (!fg || !bg) continue
+      const ratio = contrast(fg, bg)
+      check(ratio >= 4.5, `ink-muted ${fg} clears WCAG AA on ${surface} ${bg} in the ${scheme} scheme (measured ${ratio.toFixed(2)}:1)`)
+    }
+  }
+}
+
 // --- the font-load opt-out: externalFonts={false} removes every
 // --- third-party font reference; the default pages keep the load.
 {
