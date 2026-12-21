@@ -77,6 +77,7 @@ check(!/src:"\/smart-logo/.test(mobileNav), 'the mobile nav carries no relative 
 check(showcaseHtml.includes('tier-toggle'), 'TierToggle mounted on the showcase page')
 check(showcaseHtml.includes('component-logo'), 'ComponentLogo mounted on the showcase page')
 check(showcaseHtml.includes('DRAFT'), 'the internal banner mounted on the showcase page (<Base internal>)')
+check(!showcaseHtml.includes('bg-[#d97706] text-white'), 'the DRAFT badge does not pair white text with #d97706 (3.18:1)')
 check(showcaseHtml.includes('account-chip') && showcaseHtml.includes('account-avatar'), 'the signin slot threads the account chip into the header')
 
 // --- the footer markup shape (cnml#77 + sst#14): the small footer
